@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)file:///Users/jenniferjongquist/Public/valentine.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Valentine?</title>
+
+  <link href="./Will You Be My Valentine__files/css2" rel="stylesheet">
+
+  <style>
+    :root{
+      --cream:#FFF8F2;
+      --blush:#F8C8DC;
+      --rose:#F4A6B7;
+      --text:#5A4A4A;
+      --card:#ffffffee;
+      --shadow: 0 18px 50px rgba(0,0,0,.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      height:100vh;
+      overflow:hidden;
+      font-family:"Quicksand", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 10%, rgba(248,200,220,.65), transparent 60%),
+        radial-gradient(700px 400px at 80% 25%, rgba(244,166,183,.55), transparent 60%),
+        radial-gradient(900px 600px at 50% 90%, rgba(255,238,246,.9), transparent 60%),
+        linear-gradient(135deg, var(--cream), #FFF1F7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      position: relative;
+    }
+
+    /* soft grain */
+    body::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      pointer-events:none;
+      opacity:.7;
+    }
+
+    /* floating heart background */
+    .hearts {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      bottom:-60px;
+      width: 18px;
+      height: 18px;
+      transform: rotate(45deg);
+      opacity: .35;
+      animation: floatUp linear infinite;
+      filter: blur(.2px);
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: inherit;
+    }
+    .heart::before{ left:-9px; top:0; }
+    .heart::after{ left:0; top:-9px; }
+
+    /* floating cat characters */
+    .cat{
+      position:absolute;
+      bottom:-60px;
+      font-size: 18px;
+      line-height: 1;
+      transform: translateY(0);
+      opacity: .9;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.08));
+      pointer-events:none;
+    }
+
+    @keyframes floatUp{
+      from{ transform: translateY(0) rotate(45deg); }
+      to{ transform: translateY(-120vh) rotate(45deg); }
+    }
+
+    .card{
+      width:min(520px, 92vw);
+      padding: 34px 30px 28px;
+      border-radius: 30px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: rgba(248,200,220,.45);
+      border: 1px solid rgba(244,166,183,.35);
+      font-weight: 700;
+      letter-spacing: .2px;
+      margin-bottom: 12px;
+      user-select:none;
+    }
+    .tag .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 4px rgba(244,166,183,.25);
+    }
+
+    h1{
+      font-size: clamp(26px, 3.4vw, 34px);
+      margin: 10px 0 8px;
+      letter-spacing: .2px;
+    }
+    p.subtitle{
+      margin: 0 0 18px;
+      opacity: .85;
+      font-weight: 600;
+    }
+
+    .gif-wrap{
+      width: 100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin: 14px 0 18px;
+      position: relative;
+    }
+    img#catGif{
+      width: 240px;
+      max-width: 70vw;
+      border-radius: 22px;
+      box-shadow: 0 14px 28px rgba(0,0,0,.12);
+      border: 1px solid rgba(255,255,255,.75);
+      transition: transform .25s ease;
+    }
+
+    /* cute float */
+    .floating{
+      animation: bob 3.2s ease-in-out infinite;
+    }
+    @keyframes bob{
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-10px); }
+    }
+
+    .buttons{
+      margin-top: 10px;
+      height: 70px;
+      position: relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 18px;
+      user-select:none;
+    }
+
+    button{
+      border: none;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+    }
+
+    #yesBtn{
+      background: linear-gradient(135deg, var(--rose), var(--blush));
+      color: white;
+    }
+    #yesBtn:hover{ transform: translateY(-2px) scale(1.05); }
+    #yesBtn:active{ transform: translateY(0) scale(.99); }
+
+    #noBtn{
+      background: rgba(232,232,232,.95);
+      color: #6b5a5a;
+      position: absolute;
+      right: 14px;
+      top: 12px;
+    }
+    #noBtn:hover{
+      transform: translateY(-1px);
+    }
+
+    .note{
+      margin-top: 16px;
+      font-size: 13px;
+      opacity: .7;
+      font-weight: 600;
+    }
+
+    /* sparkle particles */
+    .sparkle{
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events:none;
+      background: radial-gradient(circle, #fff 0 35%, rgba(255,255,255,0) 70%);
+      opacity: 0;
+      transform: translate(-50%,-50%) scale(0.6);
+      animation: sparkle 850ms ease-out forwards;
+      z-index: 9999;
+      filter: drop-shadow(0 0 10px rgba(244,166,183,.9));
+    }
+    .sparkle::before{
+      content:"";
+      position:absolute;
+      inset:-6px;
+      background:
+        conic-gradient(from 0deg,
+          rgba(244,166,183,0) 0 12%,
+          rgba(244,166,183,.85) 12% 18%,
+          rgba(244,166,183,0) 18% 32%,
+          rgba(248,200,220,.9) 32% 38%,
+          rgba(248,200,220,0) 38% 52%,
+          rgba(255,255,255,.85) 52% 58%,
+          rgba(255,255,255,0) 58% 100%);
+      border-radius: 50%;
+      filter: blur(.2px);
+      opacity:.9;
+    }
+    @keyframes sparkle{
+      0%{ opacity: 0; transform: translate(-50%,-50%) scale(.3); }
+      10%{ opacity: 1; }
+      100%{
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15);
+      }
+    }
+
+    /* celebration text pop */
+    .pop{
+      animation: pop .55s ease both;
+    }
+    @keyframes pop{
+      0%{ transform: scale(.98); }
+      60%{ transform: scale(1.03); }
+      100%{ transform: scale(1); }
+    }
+
+    /* little corner ribbon vibe */
+    .corner{
+      position:absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(244,166,183,.25);
+      box-shadow: 0 10px 22px rgba(0,0,0,.06);
+      font-weight: 800;
+      opacity: .9;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- floating hearts -->
+  <div class="hearts" id="hearts"><div class="cat" style="font-size: 12.9112px; left: 54.141vw; animation-duration: 19.6534s; animation-delay: 4.85486s; opacity: 0.89;">🐱</div><div class="cat" style="font-size: 33.3938px; left: 61.1975vw; animation-duration: 21.8853s; animation-delay: 2.70087s; opacity: 0.66;">🐱</div><div class="heart" style="width: 25.559px; height: 25.559px; left: 63.2565vw; animation-duration: 17.5987s; animation-delay: 5.17215s; background: rgba(244, 166, 183, 0.55);"></div><div class="cat" style="font-size: 25.2745px; left: 75.042vw; animation-duration: 21.883s; animation-delay: 2.35918s; opacity: 0.96;">🐱</div><div class="heart" style="width: 24.9286px; height: 24.9286px; left: 86.9348vw; animation-duration: 15.3698s; animation-delay: 5.97638s; background: rgba(255, 210, 232, 0.55);"></div><div class="cat" style="font-size: 20.0693px; left: 17.8417vw; animation-duration: 15.1725s; animation-delay: 5.96379s; opacity: 0.96;">🐱</div><div class="heart" style="width: 18.0063px; height: 18.0063px; left: 73.1731vw; animation-duration: 13.4487s; animation-delay: 4.93995s; background: rgba(255, 255, 255, 0.45);"></div><div class="cat" style="font-size: 30.6367px; left: 5.47726vw; animation-duration: 11.096s; animation-delay: 5.2497s; opacity: 0.88;">🐱</div><div class="heart" style="width: 15.3239px; height: 15.3239px; left: 97.3844vw; animation-duration: 17.557s; animation-delay: 2.77601s; background: rgba(244, 166, 183, 0.55);"></div><div class="cat" style="font-size: 17.1026px; left: 10.3233vw; animation-duration: 18.9535s; animation-delay: 3.83533s; opacity: 0.68;">🐱</div><div class="heart" style="width: 13.4049px; height: 13.4049px; left: 58.5445vw; animation-duration: 16.0868s; animation-delay: 4.49265s; background: rgba(255, 210, 232, 0.55);"></div><div class="cat" style="font-size: 32.6967px; left: 49.6009vw; animation-duration: 13.8906s; animation-delay: 5.75639s; opacity: 0.84;">🐱</div><div class="heart" style="width: 26.3836px; height: 26.3836px; left: 28.0803vw; animation-duration: 14.9955s; animation-delay: 3.51171s; background: rgba(248, 200, 220, 0.55);"></div><div class="cat" style="font-size: 13.1772px; left: 81.774vw; animation-duration: 16.2374s; animation-delay: 2.76329s; opacity: 0.93;">🐱</div><div class="heart" style="width: 18.9973px; height: 18.9973px; left: 45.8894vw; animation-duration: 17.6574s; animation-delay: 5.4193s; background: rgba(244, 166, 183, 0.55);"></div><div class="heart" style="width: 16.9248px; height: 16.9248px; left: 46.6216vw; animation-duration: 10.8389s; animation-delay: 2.03525s; background: rgba(255, 255, 255, 0.45);"></div><div class="cat" style="font-size: 15.1307px; left: 8.20889vw; animation-duration: 23.5031s; animation-delay: 5.47981s; opacity: 0.9;">🐱</div><div class="heart" style="width: 25.2162px; height: 25.2162px; left: 89.9438vw; animation-duration: 10.1126s; animation-delay: 0.441181s; background: rgba(255, 210, 232, 0.55);"></div><div class="heart" style="width: 12.6748px; height: 12.6748px; left: 35.0899vw; animation-duration: 9.97344s; animation-delay: 1.38082s; background: rgba(255, 255, 255, 0.45);"></div><div class="cat" style="font-size: 13.0104px; left: 88.9797vw; animation-duration: 11.6217s; animation-delay: 3.2149s; opacity: 0.71;">🐱</div><div class="heart" style="width: 17.8127px; height: 17.8127px; left: 19.0027vw; animation-duration: 15.147s; animation-delay: 2.51995s; background: rgba(248, 200, 220, 0.55);"></div><div class="heart" style="width: 22.2709px; height: 22.2709px; left: 31.6665vw; animation-duration: 14.1964s; animation-delay: 0.432594s; background: rgba(244, 166, 183, 0.55);"></div><div class="cat" style="font-size: 34.4672px; left: 60.3394vw; animation-duration: 23.9829s; animation-delay: 4.53631s; opacity: 0.86;">🐱</div><div class="heart" style="width: 18.8017px; height: 18.8017px; left: 56.8264vw; animation-duration: 13.1631s; animation-delay: 1.26896s; background: rgba(255, 210, 232, 0.55);"></div><div class="heart" style="width: 20.7129px; height: 20.7129px; left: 71.2635vw; animation-duration: 12.0555s; animation-delay: 0.168969s; background: rgba(244, 166, 183, 0.55);"></div><div class="cat" style="font-size: 16.9578px; left: 56.9656vw; animation-duration: 23.1395s; animation-delay: 1.72485s; opacity: 0.84;">🐱</div><div class="heart" style="width: 31.3639px; height: 31.3639px; left: 95.8638vw; animation-duration: 17.7245s; animation-delay: 0.85121s; background: rgba(244, 166, 183, 0.55);"></div><div class="heart" style="width: 10.9166px; height: 10.9166px; left: 38.7773vw; animation-duration: 8.47106s; animation-delay: 0.8617s; background: rgba(255, 255, 255, 0.45);"></div><div class="cat" style="font-size: 15.1692px; left: 23.9061vw; animation-duration: 20.9516s; animation-delay: 0.414274s; opacity: 0.88;">🐱</div><div class="heart" style="width: 11.3324px; height: 11.3324px; left: 21.198vw; animation-duration: 16.3976s; animation-delay: 0.45454s; background: rgba(255, 255, 255, 0.45);"></div><div class="heart" style="width: 31.9183px; height: 31.9183px; left: 76.4652vw; animation-duration: 10.3668s; animation-delay: 2.03218s; background: rgba(255, 255, 255, 0.45);"></div><div class="cat" style="font-size: 35.3887px; left: 25.6695vw; animation-duration: 22.1396s; animation-delay: 1.078s; opacity: 0.96;">🐱</div><div class="heart" style="width: 26.0966px; height: 26.0966px; left: 48.3379vw; animation-duration: 13.4575s; animation-delay: 2.43332s; background: rgba(255, 210, 232, 0.55);"></div><div class="heart" style="width: 11.4048px; height: 11.4048px; left: 94.5157vw; animation-duration: 16.9999s; animation-delay: 5.4644s; background: rgba(248, 200, 220, 0.55);"></div><div class="cat" style="font-size: 29.7209px; left: 12.5622vw; animation-duration: 17.1701s; animation-delay: 0.860754s; opacity: 0.72;">🐱</div><div class="heart" style="width: 28.3396px; height: 28.3396px; left: 79.3028vw; animation-duration: 11.2776s; animation-delay: 5.65009s; background: rgba(248, 200, 220, 0.55);"></div><div class="heart" style="width: 29.2793px; height: 29.2793px; left: 46.0183vw; animation-duration: 16.0582s; animation-delay: 1.83505s; background: rgba(255, 210, 232, 0.55);"></div><div class="cat" style="font-size: 35.4034px; left: 82.5864vw; animation-duration: 22.5386s; animation-delay: 4.02261s; opacity: 0.91;">🐱</div></div>
+
+  <div class="card" id="card">
+    <div class="corner">💗</div>
+
+    <div class="tag"><span class="dot"></span></div>
+
+    <h1 id="question">Will you be my Valentine? 🐱❤️</h1>
+    <p class="subtitle" id="subtitle">I promise I’ll be very cute about it.</p>
+
+    <div class="gif-wrap">
+      <img id="catGif" class="floating" src="./Will You Be My Valentine__files/cat_kiss_downloaded.gif" alt="Cute pleading cat gif">
+    </div>
+
+    <div class="buttons" id="buttons">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn" style="left: 72%; top: 12px;">No</button>
+    </div>
+
+    <div class="note">psst… the “No” button is shy.</div>
+  </div>
+
+  <script>
+    // ======= 1) Floating hearts background =======
+    const heartsWrap = document.getElementById("hearts");
+
+    function makeHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+
+      const size = 10 + Math.random() * 22;
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+
+      const left = Math.random() * 100;
+      h.style.left = left + "vw";
+
+      const duration = 8 + Math.random() * 10;
+      h.style.animationDuration = duration + "s";
+
+      const delay = Math.random() * 6;
+      h.style.animationDelay = delay + "s";
+
+      // soft pink variation
+      const palette = [
+        "rgba(244,166,183,.55)",
+        "rgba(248,200,220,.55)",
+        "rgba(255,210,232,.55)",
+        "rgba(255,255,255,.45)"
+      ];
+      h.style.background = palette[Math.floor(Math.random()*palette.length)];
+
+      heartsWrap.appendChild(h);
+
+      // clean up later
+      setTimeout(() => h.remove(), (duration + delay) * 1000);
+    }
+
+    // initial hearts + ongoing
+    for(let i=0;i<14;i++) makeHeart();
+    setInterval(makeHeart, 700);
+
+    // floating cats background (smaller, less frequent)
+    function makeCat(){
+      const c = document.createElement("div");
+      c.className = "cat";
+      c.textContent = "🐱";
+
+      const size = 12 + Math.random() * 28;
+      c.style.fontSize = size + "px";
+
+      const left = Math.random() * 100;
+      c.style.left = left + "vw";
+
+      const duration = 10 + Math.random() * 14;
+      c.style.animationDuration = duration + "s";
+
+      const delay = Math.random() * 6;
+      c.style.animationDelay = delay + "s";
+
+      // subtle color tint using opacity on background behind emoji
+      c.style.opacity = (0.65 + Math.random() * 0.35).toFixed(2);
+
+      heartsWrap.appendChild(c);
+
+      // clean up later
+      setTimeout(() => c.remove(), (duration + delay) * 1000);
+    }
+
+    // initial cats + ongoing
+    for(let i=0;i<6;i++) makeCat();
+    setInterval(makeCat, 1400);
+
+    // ======= 2) No button runs away (but stays inside the card) =======
+    const noBtn = document.getElementById("noBtn");
+    const card = document.getElementById("card");
+
+    function moveNoButton(){
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Keep it inside the card area (with padding)
+      const padding = 18;
+      const minX = padding;
+      const maxX = cardRect.width - btnRect.width - padding;
+      const minY = 190; // keep it below title/gif area
+      const maxY = cardRect.height - btnRect.height - padding;
+
+      const x = Math.max(minX, Math.random() * maxX);
+      const y = Math.max(minY, Math.random() * maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // start position for No
+    noBtn.style.left = "72%";
+    noBtn.style.top = "12px";
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, { passive:false });
+
+    // ======= 3) Sparkle burst on YES click =======
+    function sparkleBurst(x, y, count=26){
+      for(let i=0;i<count;i++){
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = x + "px";
+        s.style.top = y + "px";
+
+        // particle travel
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 40 + Math.random() * 120;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist;
+        s.style.setProperty("--dx", dx + "px");
+        s.style.setProperty("--dy", dy + "px");
+
+        // random size
+        const scale = 0.6 + Math.random() * 1.2;
+        s.style.transform = `translate(-50%,-50%) scale(${scale})`;
+
+        document.body.appendChild(s);
+        setTimeout(()=> s.remove(), 900);
+      }
+    }
+
+    // ======= 4) Yes click -> celebration state =======
+    const yesBtn = document.getElementById("yesBtn");
+    const catGif = document.getElementById("catGif");
+    const question = document.getElementById("question");
+    const subtitle = document.getElementById("subtitle");
+    const buttons = document.getElementById("buttons");
+    const note = document.querySelector('.note');
+
+    yesBtn.addEventListener("click", (e) => {
+      // sparkle at click location
+      const rect = yesBtn.getBoundingClientRect();
+      sparkleBurst(rect.left + rect.width/2, rect.top + rect.height/2, 34);
+
+      // swap content
+      catGif.src = "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+      catGif.classList.remove("floating");
+
+      question.textContent = "YAY!! It’s a date 💕";
+      subtitle.textContent = "I’m officially your Valentine 😚";
+      card.classList.add("pop");
+
+      // update note and hide buttons after a tiny moment for drama
+      note.textContent = "I can't wait! 🎉";
+      setTimeout(() => { buttons.style.display = "none"; }, 250);
+    });
+
+    // Optional: if you want the cat itself to sparkle on click too
+    catGif.addEventListener("click", (e) => {
+      sparkleBurst(e.clientX, e.clientY, 18);
+    });
+  </script>
+
+
+</body></html>
